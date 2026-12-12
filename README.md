@@ -12,6 +12,12 @@ A private-by-default, browser-based budget tracker built with plain HTML, CSS an
 
 To run locally, serve the folder using `python3 -m http.server 8000` and open `http://localhost:8000`. Native JavaScript modules require HTTP(S).
 
+## Version 1.9 — Budget Tracker feature merge
+
+Appearance: light, dark and system themes. Overview: dismissible budget and due-date alerts with a configurable percentage threshold. Fixed and variable rows: projected-only editing scope for matching existing rows; historical actuals are never changed. Paychecks: reusable template fills empty projections and newly generated dates. Bill calendar: monthly, quarterly, six-month and annual schedules anchored to first month, plus detailed paycheck windows, three-paycheck month labels and checking balance snapshot estimates. Imports: grouped merchant classifications with individual exceptions and manual approval. Startup displays a fallback message if JavaScript fails. No API calls or paid services added. The original tracker is unchanged.
+
+Still planned: original JSON migration, automatic sinking-fund withdrawal linking, flexible column mapping, PDF/OCR, complete transaction reconciliation, IndexedDB, full undo/redo and secure optional AI. Existing backup format remains compatible.
+
 ## Version 1.8 — native JavaScript modules
 
 No framework, bundler, paid service, or dependency installation is required. GitHub Pages serves the same application from `index.html`; the storage key and backup format are unchanged. Use the same browser and site URL to access your existing data.
