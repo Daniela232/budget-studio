@@ -12,6 +12,20 @@ A private-by-default, browser-based budget tracker built with plain HTML, CSS an
 
 To run locally, open `index.html` in a browser, or serve the folder using `python3 -m http.server 8000` and open `http://localhost:8000`. Serving over HTTP provides more predictable browser storage than opening a local file.
 
+## Version 1.3–1.7 preview — expanded free finance suite
+
+- **Accounts & net worth:** manual account nicknames, asset/liability balance snapshots, period-end net worth and monthly history. Account balances are separate from expenses and debt planning; avoid double counting.
+- **Bill calendar:** recurring templates, monthly generation, due/overdue/paid status, paycheck assignments and manual overrides, projected 30/60/90-day cash flow. Generate future plans first; the envelopes do not change calendar-based reports. Mark paid sets actual to planned after confirmation.
+- **Debt & credit:** manual balances, APRs, minimum payments, limits and credit score history; avalanche/snowball simulations assume fixed APR, monthly compounding and no new borrowing. No credit report access.
+- **Goal planner:** contribution and deadline calculations from existing funds and a confirmed payday; no interest assumption.
+- **Analytics & insights:** category and merchant totals, year-over-year expenses, savings rates, cumulative savings, adjustable budget targets, historical spending averages and threshold-based unusual expense flags. Incomplete histories can distort all comparisons.
+- **Import & export:** CSV/TSV and standard XLSX transaction worksheets; Excel imports use browser-native ZIP decompression and XML parsing (modern browser required), with size limits and no macros executed. Imported transaction ledger retains excluded credit/transfer candidates for manual reconciliation. Excel exports now include account, debt, goal, recurring bill, audit and net worth records.
+- **Security & AI:** password-encrypted backup export/restore using Web Crypto AES-256-GCM and PBKDF2-SHA256 with 600,000 iterations, plus recent planner activity history. The ordinary browser database remains unencrypted localStorage, and the log is not tamper-proof. No LLM calls or API keys are needed.
+
+**Remaining work:** PDF/OCR statement extraction, automatic transfer and refund reconciliation, fuzzy/ML categorization beyond merchant rules, IndexedDB migration, automatic backups, full undo/redo, browser integration tests, secure opt-in AI backend, and cross-device synchronization. No bank or AI service is connected.
+
+**Testing:** full script syntax and all 14 page renders were checked with a mock DOM; CSV parsing, net worth, payoff math, backup migration, budget targets, and export sheet generation checks passed. Browser-specific XLSX import/export, encryption round-trip, and UI interaction still require real browser testing. Run `node tests/smoke.cjs` locally for dependency-free regression checks. Use fictional data and download a backup before importing financial records.
+
 ## Version 1.1 — analytics
 
 The Overview now includes three percentage doughnut charts (fixed/variable/savings/investments, spending versus financial contributions, and needs/wants/unclassified), a 50/30/20 take-home-income comparison, and a 12-month spending versus net savings and investments chart. Switch Actual/Projected in analytics. All period filters apply to the doughnuts and guideline; annual charts show the selected year. Existing v1 backups and browser data remain compatible; older expenses start as Unclassified until you choose Need or Want. Export a backup before replacing an existing deployment.
@@ -24,7 +38,7 @@ Open **Import & export** to import a bank transaction CSV. Supply a consistent a
 
 Check Remember on a reviewed merchant to save a local classification rule. Rules and import history are included in JSON backups, and can be removed or imports undone if the affected rows have not changed. Local habit insights show month-on-month category comparisons and possible recurring merchants; they are deterministic heuristics, not LLM predictions.
 
-Download Excel (.xlsx) exports all tracked years into monthly, quarterly and annual summary sheets plus paychecks, fixed and variable expenses, sinking funds, savings, investments and learned rules. It is a snapshot, not a formula-linked workbook, and can be imported into Google Sheets. No external libraries, account connections or paid APIs are used. PDF and XLSX statement imports, OCR, cloud AI, direct Sheets sync, and automatic refund reconciliation remain future features. A future LLM integration should use an opt-in secure backend or local model, never an API key committed to public source code.
+Download Excel (.xlsx) exports all tracked years into monthly, quarterly and annual summary sheets plus paychecks, fixed and variable expenses, sinking funds, savings, investments and learned rules. It is a snapshot, not a formula-linked workbook, and can be imported into Google Sheets. No external libraries, account connections or paid APIs are used. PDF statement imports, OCR, cloud AI, direct Sheets sync, and automatic refund reconciliation remain future features; XLSX import was added in the expanded preview. A future LLM integration should use an opt-in secure backend or local model, never an API key committed to public source code.
 
 Version 1.2 automated checks covered CSV quoted fields, date/amount validation, debit/credit columns and XLSX XML/ZIP packaging signatures. Full browser workflow and opening the exported workbook in Excel/Sheets have not been verified. Back up before importing real statements.
 
