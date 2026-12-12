@@ -10,7 +10,31 @@ A private-by-default, browser-based budget tracker built with plain HTML, CSS an
 4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
 5. After GitHub finishes publishing, open the site URL shown in Settings → Pages. The usual URL format is `https://daniela232.github.io/budget-studio/`.
 
-To run locally, open `index.html` in a browser, or serve the folder using `python3 -m http.server 8000` and open `http://localhost:8000`. Serving over HTTP provides more predictable browser storage than opening a local file.
+To run locally, serve the folder using `python3 -m http.server 8000` and open `http://localhost:8000`. Native JavaScript modules require HTTP(S).
+
+## Version 1.8 — native JavaScript modules
+
+No framework, bundler, paid service, or dependency installation is required. GitHub Pages serves the same application from `index.html`; the storage key and backup format are unchanged. Use the same browser and site URL to access your existing data.
+
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Static HTML shell |
+| `assets/styles.css` | Layout, theme, responsive styling |
+| `src/app.js` | Application controller, routing, events, startup |
+| `src/utils.js` | Date, money, escaping and download helpers |
+| `src/state.js` | Shared state, storage and backup validation |
+| `src/calculations.js` | Budget totals, pay periods, fund balances and targets |
+| `src/ui.js` | Reusable UI components |
+| `src/charts.js` | Charts, financial analytics and local insights |
+| `src/budget-pages.js` | Dashboard and budgeting page views |
+| `src/records.js` | Create/copy budget records and example data |
+| `src/imports.js` | CSV import, classification, review, ledger and Excel export |
+| `src/xlsx-reader.js` | Browser-local Excel reading |
+| `src/planner-data.js` | Planner schemas and validation |
+| `src/planner.js` | Accounts, bills, goals, debt, security and advanced analytics |
+| `tests/smoke.cjs` | Node module-loading and regression tests |
+
+Run locally with `python3 -m http.server 8000` and open `http://localhost:8000`. Native modules must be served via HTTP(S); double-clicking `index.html` is no longer supported. Run `npm test` (or `node tests/smoke.cjs`) with Node 18 or later; no npm install needed. Module scopes, all 14 page renders, sample data persistence, backup validation and core financial calculations were checked with a simulated DOM. Full real-browser interaction and the actual Node module test command still require verification.
 
 ## Version 1.3–1.7 preview — expanded free finance suite
 
