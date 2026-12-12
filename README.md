@@ -18,6 +18,16 @@ The Overview now includes three percentage doughnut charts (fixed/variable/savin
 
 Pie charts measure shares of recorded positive outflows, excluding withdrawals and remaining cash. The guideline uses net contributions and take-home income; it excludes payroll retirement and may exceed 100% or be negative. Debt payments remain in expenses and may be classified by the user; the guideline is a simplified comparison.
 
+## Version 1.2 — free imports, exports and learning
+
+Open **Import & export** to import a bank transaction CSV. Supply a consistent account nickname and select the amount convention before choosing the file. Common Date / Description / Amount and separate Debit / Credit headers are recognized; US dates and ISO dates are accepted. The preview flags invalid rows and possible duplicates, suggests categories and lets you create categories, classify expenses, and optionally match a planned row with no actual amount. Matching retains its planned date. Approve explicitly before any expense is saved. Credits, refunds, income and possible transfers are excluded by default and require separate handling. Identical legitimate transactions may need manual entry. Compare against your bank statement; not all formats are supported.
+
+Check Remember on a reviewed merchant to save a local classification rule. Rules and import history are included in JSON backups, and can be removed or imports undone if the affected rows have not changed. Local habit insights show month-on-month category comparisons and possible recurring merchants; they are deterministic heuristics, not LLM predictions.
+
+Download Excel (.xlsx) exports all tracked years into monthly, quarterly and annual summary sheets plus paychecks, fixed and variable expenses, sinking funds, savings, investments and learned rules. It is a snapshot, not a formula-linked workbook, and can be imported into Google Sheets. No external libraries, account connections or paid APIs are used. PDF and XLSX statement imports, OCR, cloud AI, direct Sheets sync, and automatic refund reconciliation remain future features. A future LLM integration should use an opt-in secure backend or local model, never an API key committed to public source code.
+
+Version 1.2 automated checks covered CSV quoted fields, date/amount validation, debit/credit columns and XLSX XML/ZIP packaging signatures. Full browser workflow and opening the exported workbook in Excel/Sheets have not been verified. Back up before importing real statements.
+
 ## Getting started
 
 - **Settings & backup:** Enter a known payday and generate dates for the selected calendar year. Start blank, or load fictional example data to explore (this replaces current entries).
