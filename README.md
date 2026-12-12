@@ -16,7 +16,7 @@ To run locally, serve the folder using `python3 -m http.server 8000` and open `h
 
 Appearance: light, dark and system themes. Overview: dismissible budget and due-date alerts with a configurable percentage threshold. Fixed and variable rows: projected-only editing scope for matching existing rows; historical actuals are never changed. Paychecks: reusable template fills empty projections and newly generated dates. Bill calendar: monthly, quarterly, six-month and annual schedules anchored to first month, plus detailed paycheck windows, three-paycheck month labels and checking balance snapshot estimates. Imports: grouped merchant classifications with individual exceptions and manual approval. Startup displays a fallback message if JavaScript fails. No API calls or paid services added. The original tracker is unchanged.
 
-Still planned: original JSON migration, automatic sinking-fund withdrawal linking, flexible column mapping, PDF/OCR, complete transaction reconciliation, IndexedDB, full undo/redo and secure optional AI. Existing backup format remains compatible.
+Additional improvements: custom statement column mapping (including choosing a header row and rebuilding the preview), and optional sinking-fund links on recurring templates and bills. Pay from fund records a matching withdrawal and bill actual on the bill date; undo removes only the withdrawal, retaining the actual expense. Confirm that a manual withdrawal was not already entered. Linked withdrawals cannot be edited or deleted independently. Still planned: original JSON migration, PDF/OCR, complete transaction reconciliation, IndexedDB, full undo/redo and secure optional AI. Existing backup format remains compatible.
 
 ## Version 1.8 — native JavaScript modules
 
