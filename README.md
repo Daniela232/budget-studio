@@ -1,0 +1,38 @@
+# Budget Studio
+
+A private-by-default, browser-based budget tracker built with plain HTML, CSS and JavaScript. No dependencies, API keys, backend, or build process.
+
+## Deploy with GitHub Pages
+
+1. Create a GitHub repository named `budget-studio` (public is simplest for free GitHub Pages hosting).
+2. Upload `index.html` and `.nojekyll` to the root of the `main` branch. Upload this README too if desired.
+3. In the repository, open **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
+5. After GitHub finishes publishing, open the site URL shown in Settings → Pages. The usual URL format is `https://daniela232.github.io/budget-studio/`.
+
+To run locally, open `index.html` in a browser, or serve the folder using `python3 -m http.server 8000` and open `http://localhost:8000`. Serving over HTTP provides more predictable browser storage than opening a local file.
+
+## Version 1.1 — analytics
+
+The Overview now includes three percentage doughnut charts (fixed/variable/savings/investments, spending versus financial contributions, and needs/wants/unclassified), a 50/30/20 take-home-income comparison, and a 12-month spending versus net savings and investments chart. Switch Actual/Projected in analytics. All period filters apply to the doughnuts and guideline; annual charts show the selected year. Existing v1 backups and browser data remain compatible; older expenses start as Unclassified until you choose Need or Want. Export a backup before replacing an existing deployment.
+
+Pie charts measure shares of recorded positive outflows, excluding withdrawals and remaining cash. The guideline uses net contributions and take-home income; it excludes payroll retirement and may exceed 100% or be negative. Debt payments remain in expenses and may be classified by the user; the guideline is a simplified comparison.
+
+## Getting started
+
+- **Settings & backup:** Enter a known payday and generate dates for the selected calendar year. Start blank, or load fictional example data to explore (this replaces current entries).
+- **Paychecks:** Enter projected and actual gross pay, federal, state, local, Social Security, Medicare and other taxes, retirement, insurance, and other deductions. Net pay is calculated, not entered manually. Projected and Actual buttons switch the editable fields; both net totals remain visible.
+- **Fixed bills and Variable spending:** Add a row for each bill or expense and edit its date, name, category, need/want classification, projected amount and actual amount. Enter amounts as positive numbers. Copy previous month copies plans, clears actuals and skips matching rows.
+- **Savings & funds:** Create a fund with an optional goal and opening balance, then add dated contributions or withdrawals. Opening balance is the balance before your first tracked transaction and is not counted as new savings. Fund balances accumulate across years. Monthly net savings equals contributions minus withdrawals.
+- **Investments:** Track post-payroll contributions and withdrawals. Optional market value is a snapshot, not income. The latest snapshot per account and asset is shown; use consistent names and do not mix asset-level and whole-account values for the same account.
+- **Overview:** Compare monthly, quarterly, annual, or biweekly results. A biweekly period begins on payday and ends 13 days later. Entries are assigned by date; there is no separate envelope-allocation system. The calendar month totals use transaction dates even if a pay period crosses months.
+
+Cash remaining = take-home pay − fixed bills − variable spending − net savings − net investments. This is tracked cash flow, not a bank balance. Don't double-count retirement or other payroll deductions in the expense or investment tables. Blank actual fields contribute zero until you fill them in. Taxes are manual inputs from paystubs or estimates, not calculated using tax brackets. USD only.
+
+## Data privacy
+
+The code contains no real personal financial data, uses no external libraries or network calls, and saves entries to the current browser's localStorage. GitHub hosts the app, not your entered budget. Anyone who can access the browser profile may be able to access your data. The app has no login, encryption or cross-device sync. Export JSON backups regularly and keep them private; never commit those files to your repository. Restore a backup when moving devices or from local preview to your GitHub Pages site. CSV export provides period totals and the yearly monthly breakdown.
+
+## Testing
+
+JavaScript syntax and calculation/period/filtering/storage logic were checked using Node. Version 1.1 tests cover old-backup migration, classification totals, all four reporting periods in Actual and Projected modes, and empty data. Full browser interaction testing was blocked by the testing environment's navigation policy. Verify the app in your browser before using it for real budgeting.
