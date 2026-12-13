@@ -12,6 +12,10 @@ A private-by-default, browser-based budget tracker built with plain HTML, CSS an
 
 To run locally, serve the folder using `python3 -m http.server 8000` and open `http://localhost:8000`. Native JavaScript modules require HTTP(S).
 
+## Version 1.10 — payment accounts and credit cards
+
+Assign checking or savings accounts to fixed bills or recurring templates. The Bill calendar groups unpaid bills and planned card payments by funding account. Credit cards have a separate editable register with current/statement balances, limits, available credit, utilization, minimum/planned payments, APR, next closing and due dates, and a payment account. Existing debt rows with positive credit limits migrate to Credit cards when loading old backups. Payoff simulations include cards and loans; account balance snapshots for net worth remain separate and manual. Card payments are cash allocations, not new expenses or actual bank transfers. Closing/due dates need manual updating. All data remains local and the new records are included in backups and Excel exports.
+
 ## Version 1.9 — Budget Tracker feature merge
 
 Appearance: light, dark and system themes. Overview: dismissible budget and due-date alerts with a configurable percentage threshold. Fixed and variable rows: projected-only editing scope for matching existing rows; historical actuals are never changed. Paychecks: reusable template fills empty projections and newly generated dates. Bill calendar: monthly, quarterly, six-month and annual schedules anchored to first month, plus detailed paycheck windows, three-paycheck month labels and checking balance snapshot estimates. Imports: grouped merchant classifications with individual exceptions and manual approval. Startup displays a fallback message if JavaScript fails. No API calls or paid services added. The original tracker is unchanged.

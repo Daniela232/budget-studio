@@ -14,7 +14,7 @@ Object.defineProperty(global,'localStorage',{configurable:true,value:{getItem:k=
  const {KEY}=await import('../src/utils.js');
  const {totals}=await import('../src/calculations.js');
  for(const [name] of st.pages){st.view.page=name;render();}
- assert.equal(st.pages.length,14);
+ assert.equal(st.pages.length,15);
  st.setData(st.blank());
  st.data.settings.planner={accounts:[{id:'a',name:'Checking',type:'Checking'},{id:'b',name:'Card',type:'Credit card'}],balances:[{id:'1',account:'a',date:'2026-01-01',balance:1000},{id:'2',account:'b',date:'2026-01-01',balance:200}],debts:[],scores:[],recurring:[],goals:[],audit:[],allocations:{}};
  st.data.settings.imports={rules:[],categories:[],history:[],ledger:[{batch:'a',key:'k',date:'2026-01-01',name:'Test',signed:-10,account:'checking',category:'Other',kind:'variable',note:''}]};
@@ -29,7 +29,7 @@ Object.defineProperty(global,'localStorage',{configurable:true,value:{getItem:k=
  const parsed=studioImportTests.extract('Date,Description,Amount\n12/01/2026,"Grocery, store",-42.13\n2026-02-30,Bad,-2','negative','Checking');
  assert.equal(parsed.items[0].signed,-42.13);
  assert.equal(parsed.errors.length,1);
- assert.equal(planner.exportSheets().length,9);
+ assert.equal(planner.exportSheets().length,10);
  demo();
  assert.ok(st.data.paychecks.length>0);
  for(const [name] of st.pages){st.view.page=name;render();}
