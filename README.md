@@ -110,3 +110,6 @@ Cloud sessions display a blocking warning after 30 minutes without trusted user 
 ## Version 1.14 — refresh-safe cloud sessions
 
 Authentication tokens and the last activity timestamp are kept in tab-scoped sessionStorage (not passwords or budget data). Reload restores the session and loads the latest saved workspace, preserving the original inactivity deadline. Sign-out and idle expiry remove the stored session. Browser tab restoration or duplication can preserve sessionStorage in some browsers; this is not a guaranteed close-tab revocation mechanism. Browser scripts on the same origin can access sessionStorage, so do not host untrusted scripts on the same GitHub Pages origin. If session storage or restoration fails, sign in again. Unsaved changes still require care before reload.
+
+### 1.14.1
+The initial page shows a neutral loading state while session restoration runs, then reveals either the dashboard or sign-in screen. No changes to session lifetime or cloud data.
