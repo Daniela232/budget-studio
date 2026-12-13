@@ -102,3 +102,7 @@ JavaScript syntax and calculation/period/filtering/storage logic were checked us
 ## Version 1.12 — authenticated cloud mode
 
 Supabase email/password sign-in, one private JSON workspace per user, explicit first-time local migration or empty workspace, debounced cloud saves with revision-checked updates, manual Check cloud refresh, and local-only mode. Sessions are memory-only: reload requires sign-in. Local-only data is not overwritten by cloud mode. Unsaved cloud edits are held in memory; export a backup before closing if a save fails. Concurrent edits are rejected rather than merged. No offline sync, live subscriptions, password recovery UI or persistent session yet. The public project URL and publishable key are not secrets; RLS and authenticated grants are mandatory. Test with fictional data before migrating real records.
+
+## Version 1.13 — inactivity sign-out
+
+Cloud sessions display a blocking warning after 30 minutes without trusted user interaction. Choose Stay signed in within 15 seconds to reset the timer. Otherwise the browser clears the in-memory session and reloads the sign-in page, requesting local-session revocation from Supabase on a best-effort basis. Wall-clock checks on visibility/focus handle suspended tabs when resumed; browser suspension can delay actual execution. This is client-side protection, not server-enforced token expiry. Unsaved or conflicting edits may be lost at timeout; save status is shown in the warning. No automatic plaintext recovery file is written. Local-only mode is unchanged.
