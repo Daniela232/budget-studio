@@ -29,7 +29,7 @@ Object.defineProperty(global,'localStorage',{configurable:true,value:{getItem:k=
  const parsed=studioImportTests.extract('Date,Description,Amount\n12/01/2026,"Grocery, store",-42.13\n2026-02-30,Bad,-2','negative','Checking');
  assert.equal(parsed.items[0].signed,-42.13);
  assert.equal(parsed.errors.length,1);
- assert.equal(planner.exportSheets().length,10);
+ assert.equal(planner.exportSheets().length,11);
  demo();
  assert.ok(st.data.paychecks.length>0);
  for(const [name] of st.pages){st.view.page=name;render();}

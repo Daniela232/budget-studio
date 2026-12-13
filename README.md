@@ -12,6 +12,10 @@ A private-by-default, browser-based budget tracker built with plain HTML, CSS an
 
 To run locally, serve the folder using `python3 -m http.server 8000` and open `http://localhost:8000`. Native JavaScript modules require HTTP(S).
 
+## Version 1.11 — paycheck deposit splits
+
+On Paychecks, assign projected and actual take-home deposits to checking and savings accounts. Copy an earlier paycheck plan without actuals, and see unallocated amounts or over-allocation warnings. The Bill calendar and Credit cards funding table compares projected and actual deposits with remaining bills and planned card payments in the selected period; this is not a bank balance or complete cash flow. Deposits are included in backups and Excel exports, and never increase income totals. No bank transfers, login or cloud database are enabled.
+
 ## Version 1.10 — payment accounts and credit cards
 
 Assign checking or savings accounts to fixed bills or recurring templates. The Bill calendar groups unpaid bills and planned card payments by funding account. Credit cards have a separate editable register with current/statement balances, limits, available credit, utilization, minimum/planned payments, APR, next closing and due dates, and a payment account. Existing debt rows with positive credit limits migrate to Credit cards when loading old backups. Payoff simulations include cards and loans; account balance snapshots for net worth remain separate and manual. Card payments are cash allocations, not new expenses or actual bank transfers. Closing/due dates need manual updating. All data remains local and the new records are included in backups and Excel exports.
