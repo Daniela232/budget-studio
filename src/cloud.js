@@ -2,7 +2,7 @@ import { KEY, $, download, today } from './utils.js';
 import { blank, data, setData, validate, setCloudSave, requestRender } from './state.js';
 
 // Public browser credentials only. Authorization is enforced by Supabase RLS.
-const PROJECT='https://znjciolkkbeqiacrvqn.supabase.co';
+const PROJECT='https://znjciolkkbbeqiacrvqn.supabase.co';
 const PUBLIC_KEY='sb_publishable_GUShvDRGn7Z9F0vP0E6CDQ_sV_siOUE';
 let session=null, revision=null, dirty=false, busy=false, conflict=false, timer=null, refreshTask=null;
 let localSnapshot=null;
