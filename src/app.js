@@ -8,6 +8,7 @@ import { planner } from './planner.js';
 import { overview, spend, paycheckStrip, paychecks, savingsStrip, fundTable, transferTable, savings, investmentValues, investments, settings } from './budget-pages.js';
 import { studioImportPage } from './imports.js';
 import { initTheme, applyPlanScope } from './experience.js';
+import { initCloud } from './cloud.js';
 
 function filters(){syncPaydate();$('filters').innerHTML=`<label>View<select id="period">${options([['month','Monthly'],['quarter','Quarterly'],['year','Yearly'],['paycheck','Biweekly paycheck']],view.period)}</select></label><label>Year<input id="year" type="number" min="1900" max="2200" step="1" value="${view.year}"></label>${view.period==='month'?`<label>Month<select id="month">${options(fullMonths.map((m,i)=>[i,m]),view.month)}</select></label>`:view.period==='quarter'?`<label>Quarter<select id="quarter">${options([[1,'Q1 · Jan–Mar'],[2,'Q2 · Apr–Jun'],[3,'Q3 · Jul–Sep'],[4,'Q4 · Oct–Dec']],view.quarter)}</select></label>`:view.period==='paycheck'?`<label>Pay period starts<input type="date" id="paydate" value="${esc(view.paydate)}"></label>${payDates(view.year).length?`<label>Scheduled dates<select id="schedule-pick">${options([['','Choose a date'],...payDates(view.year).map(d=>[d,d])],view.paydate)}</select></label>`:''}`:''}<button id="prev" aria-label="Previous period">‹</button><button id="next" aria-label="Next period">›</button><span class="range">${labelRange(...periodRange())}</span>`;}
 function navigatePeriod(n){if(view.period==='month'){const d=date(view.year,view.month+n);view.year=d.getUTCFullYear();view.month=d.getUTCMonth()}else if(view.period==='quarter'){const d=date(view.year,(view.quarter-1+n)*3);view.year=d.getUTCFullYear();view.quarter=Math.floor(d.getUTCMonth()/3)+1}else if(view.period==='year')view.year+=n;else{view.paydate=plus(view.paydate,n*14);view.year=parse(view.paydate).getUTCFullYear()}render()}
@@ -25,4 +26,5 @@ let loadError=false;
 try{const raw=localStorage.getItem(KEY);if(raw){setData(validate(JSON.parse(raw)));}}catch(e){loadError=true;console.warn(e)}
 render();if($('startup-error'))$('startup-error').hidden=true;if(loadError){$('save-status').textContent='Storage could not be loaded';$('save-status').classList.add('negative');toast('Existing browser data could not be read. Restore a backup if available.');}
 
+if(typeof window!=='undefined')initCloud();
 export { render, csv };

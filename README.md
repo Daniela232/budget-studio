@@ -98,3 +98,7 @@ The code contains no real personal financial data, uses no external libraries or
 ## Testing
 
 JavaScript syntax and calculation/period/filtering/storage logic were checked using Node. Version 1.1 tests cover old-backup migration, classification totals, all four reporting periods in Actual and Projected modes, and empty data. Full browser interaction testing was blocked by the testing environment's navigation policy. Verify the app in your browser before using it for real budgeting.
+
+## Version 1.12 — authenticated cloud mode
+
+Supabase email/password sign-in, one private JSON workspace per user, explicit first-time local migration or empty workspace, debounced cloud saves with revision-checked updates, manual Check cloud refresh, and local-only mode. Sessions are memory-only: reload requires sign-in. Local-only data is not overwritten by cloud mode. Unsaved cloud edits are held in memory; export a backup before closing if a save fails. Concurrent edits are rejected rather than merged. No offline sync, live subscriptions, password recovery UI or persistent session yet. The public project URL and publishable key are not secrets; RLS and authenticated grants are mandatory. Test with fictional data before migrating real records.
