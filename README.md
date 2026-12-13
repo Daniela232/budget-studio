@@ -106,3 +106,7 @@ Supabase email/password sign-in, one private JSON workspace per user, explicit f
 ## Version 1.13 — inactivity sign-out
 
 Cloud sessions display a blocking warning after 30 minutes without trusted user interaction. Choose Stay signed in within 15 seconds to reset the timer. Otherwise the browser clears the in-memory session and reloads the sign-in page, requesting local-session revocation from Supabase on a best-effort basis. Wall-clock checks on visibility/focus handle suspended tabs when resumed; browser suspension can delay actual execution. This is client-side protection, not server-enforced token expiry. Unsaved or conflicting edits may be lost at timeout; save status is shown in the warning. No automatic plaintext recovery file is written. Local-only mode is unchanged.
+
+## Version 1.14 — refresh-safe cloud sessions
+
+Authentication tokens and the last activity timestamp are kept in tab-scoped sessionStorage (not passwords or budget data). Reload restores the session and loads the latest saved workspace, preserving the original inactivity deadline. Sign-out and idle expiry remove the stored session. Browser tab restoration or duplication can preserve sessionStorage in some browsers; this is not a guaranteed close-tab revocation mechanism. Browser scripts on the same origin can access sessionStorage, so do not host untrusted scripts on the same GitHub Pages origin. If session storage or restoration fails, sign in again. Unsaved changes still require care before reload.
