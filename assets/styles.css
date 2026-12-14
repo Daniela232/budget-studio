@@ -16,3 +16,5 @@
 .session-loading-card{justify-items:center;text-align:center}.session-loading-card .brand{text-align:left}.session-spinner{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:session-spin .8s linear infinite}@keyframes session-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.session-spinner{animation:none}}
 
 input[type=date],input[type=month]{width:160px;min-height:36px;cursor:pointer;color-scheme:light} :root[data-theme=dark] input[type=date],:root[data-theme=dark] input[type=month]{color-scheme:dark} @media(prefers-color-scheme:dark){:root[data-theme=system] input[type=date],:root[data-theme=system] input[type=month]{color-scheme:dark}}input[type=date]::-webkit-calendar-picker-indicator,input[type=month]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:1;padding:4px}.pay-net-effective{display:block;white-space:nowrap;margin-top:3px}.setting-row .field input[type=date],.setting-row .field input[type=month]{width:160px}
+
+select[data-field=category],select[data-p-field=category]{min-width:155px;max-width:240px}

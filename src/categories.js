@@ -1,0 +1,8 @@
+import { data } from './state.js';
+const defaults=['Housing','Rent','Utilities','Phone','Insurance','Groceries','Gas','Transportation','Dining out','Shopping','Subscriptions','Entertainment','Healthcare','Personal care','Education','Taxes','Travel','Pets','Gifts','Other'];
+const ADD_CATEGORY='__budget_studio_add_category__';
+function categories(){return [...new Set([...defaults,...(data.settings.imports?.categories||[]),...data.fixed.map(r=>r.category),...data.variable.map(r=>r.category),...(data.settings.planner?.recurring||[]).map(r=>r.category),...(data.settings.imports?.rules||[]).map(r=>r.category)].filter(c=>typeof c==='string'&&c.trim()&&c!==ADD_CATEGORY))].sort((a,b)=>a.localeCompare(b))}
+function addCategory(raw){const name=String(raw??'').trim();if(!name||name.length>80||name===ADD_CATEGORY)throw Error('Enter a category name (1–80 characters).');const existing=categories().find(c=>c.toLowerCase()===name.toLowerCase());const canonical=existing||name;const m=data.settings.imports||(data.settings.imports={rules:[],categories:[],history:[],ledger:[]});m.categories=m.categories||[];if(!m.categories.includes(canonical))m.categories.push(canonical);return canonical}
+function categoryOptions(current=''){const values=categories();if(current&&!values.includes(current)&&current!==ADD_CATEGORY)values.push(current);return [['','Choose category'],...values.map(c=>[c,c]),[ADD_CATEGORY,'+ Add category…']]}
+function chooseCategory(value){if(value!==ADD_CATEGORY)return value;const raw=prompt('Enter a new category name:');if(raw===null)return null;return addCategory(raw)}
+export { ADD_CATEGORY, categories, addCategory, categoryOptions, chooseCategory };
