@@ -122,3 +122,6 @@ Fixed bills, variable expenses and recurring templates use shared category dropd
 
 ## Version 1.17 — convert fixed bills to recurring templates
 Fixed bill rows offer Make recurring or a Recurring shortcut to the template list. The conversion copies planned amount (or actual as fallback), due day, category, necessity, payment account and optional linked fund. Choose frequency and first/last month. Original bill and actual payments are retained. Generated rows carry a template ID and duplicate checks match ID or normalized name within a month. Generation remains manual through Bill calendar; no actual payments are created. Template edits apply only to newly generated rows.
+
+## Version 1.18 — move expenses between tables
+Move to variable / Move to fixed transfers an individual row, retaining its ID, name, date, category, need/want, projected and actual amounts and payment-account reference. Fixed-specific paycheck allocation and fund selection are cleared when moving to variable. Active recurring templates and recorded linked withdrawals block the move until resolved. Import history remains unchanged, so batch undo detects moved rows as edited/removed rather than undoing them incorrectly. Learned rules are not changed. The destination table opens immediately.
