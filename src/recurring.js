@@ -1,0 +1,9 @@
+import { validDate, num, date, iso } from './utils.js';
+const frequencies=['Monthly','Quarterly','Every 6 months','Yearly'];
+const monthValid=v=>typeof v==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(v);
+const nameKey=v=>String(v??'').trim().toLowerCase();
+function matchingTemplate(bill,templates){return templates.find(t=>t.id===bill.recurringId)||templates.find(t=>nameKey(bill.name)&&nameKey(t.name)===nameKey(bill.name))||null}
+function templateFromBill(bill,opts,id){if(!nameKey(bill.name)||!validDate(bill.date))throw Error('Enter a bill name and valid due date first.');const amount=opts.amount;if(amount===''||!Number.isFinite(Number(amount))||Number(amount)<=0)throw Error('Enter a positive recurring amount.');if(!frequencies.includes(opts.frequency)||!monthValid(opts.start)||opts.end&&(!monthValid(opts.end)||opts.end<opts.start))throw Error('Choose a valid frequency and month range.');const day=Number(opts.day);if(!Number.isInteger(day)||day<1||day>31)throw Error('Choose a due day from 1 to 31.');return {id,name:bill.name.trim(),category:bill.category||'',necessity:bill.necessity||'Unclassified',amount:Number(amount),frequency:opts.frequency,day,start:opts.start,end:opts.end||'',fund:bill.fundId||'',paymentAccount:bill.paymentAccount||''}}
+function occurrence(t,y,m){const ym=iso(date(y,m)).slice(0,7),day=Number(t.day);if(!nameKey(t.name)||!monthValid(t.start)||ym<t.start||t.end&&ym>t.end||num(t.amount)<=0||!Number.isInteger(day)||day<1||day>31)return null;const step=[1,3,6,12][frequencies.indexOf(t.frequency)]||1;const offset=(y-Number(t.start.slice(0,4)))*12+m-(Number(t.start.slice(5,7))-1);return offset%step===0?iso(date(y,m,Math.min(day,date(y,m+1,0).getUTCDate()))):null}
+function existingOccurrence(bills,t,ym){return bills.some(b=>b.date.slice(0,7)===ym&&(b.recurringId===t.id||nameKey(b.name)===nameKey(t.name)))}
+export { frequencies, matchingTemplate, templateFromBill, occurrence, existingOccurrence };

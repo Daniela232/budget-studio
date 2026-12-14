@@ -119,3 +119,6 @@ Quick net pay is the default paycheck view. Enter projected and actual net amoun
 
 ## Version 1.16 — reusable expense categories
 Fixed bills, variable expenses and recurring templates use shared category dropdowns with an Add category option. Custom categories are persisted in the existing import category library; the bank import review shares that library. Existing category names are retained. Adding a category does not change other transactions.
+
+## Version 1.17 — convert fixed bills to recurring templates
+Fixed bill rows offer Make recurring or a Recurring shortcut to the template list. The conversion copies planned amount (or actual as fallback), due day, category, necessity, payment account and optional linked fund. Choose frequency and first/last month. Original bill and actual payments are retained. Generated rows carry a template ID and duplicate checks match ID or normalized name within a month. Generation remains manual through Bill calendar; no actual payments are created. Template edits apply only to newly generated rows.
