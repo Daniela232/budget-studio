@@ -131,3 +131,6 @@ Fixed and variable expenses and recurring templates allow checking, savings, net
 
 ## Version 1.20 — remember dashboard view
 Refreshing the same tab restores the selected page, period, year, month, quarter, paycheck date and paycheck/chart display mode using sessionStorage. Only view preferences are stored, not financial data. Manual sign-out and inactivity expiry clear them. If sessionStorage is unavailable, the dashboard falls back to its defaults.
+
+## Version 1.21 — estimated remaining cash and incomplete entry warnings
+Overview adds a separate planning estimate using actual income when recorded and otherwise projected income. For each expense/contribution reserve the greater of actual or planned; actual withdrawals override planned withdrawals. Recorded projected/actual totals remain independent. Missing income/expense actuals suppress affected variances and produce warnings. Chart defaults to projected, with actual and estimated modes. Copy actual to empty projections fills only untouched paycheck plans in the selected period and preserves explicit zeros and existing projections. Estimate is not a bank balance, and does not subtract credit card repayments a second time.
