@@ -12,7 +12,8 @@ Object.defineProperty(global,'localStorage',{configurable:true,value:{getItem:k=
  const {studioImportTests}=await import('../src/imports.js');
  const {demo}=await import('../src/records.js');
  const {KEY}=await import('../src/utils.js');
- const {totals}=await import('../src/calculations.js');
+ const {totals,net}=await import('../src/calculations.js');
+ const range=['2026-01-01','2026-02-01'];const sample={id:'quick',date:'2026-01-10',name:'Test',planned:{netOverride:1200,gross:2000,federal:200},actual:{netOverride:0,gross:1800,federal:200}};const full={id:'full',date:'2026-01-24',name:'Test',planned:{gross:2000,federal:300,retirement:100},actual:{gross:1800,federal:200,retirement:100}};st.setData(st.validate({...st.blank(),paychecks:[sample,full]}));assert.equal(net(st.data.paychecks[0],'planned'),1200);assert.equal(net(st.data.paychecks[0],'actual'),0);assert.equal(totals(range,'planned').income,2800);assert.equal(totals(range).deduct,100);assert.equal(totals(range).gross,1800);assert.equal(totals(range).netOnly,1);st.data.paychecks[0].actual.netOverride='';assert.equal(net(st.data.paychecks[0],'actual'),1600);st.setData(st.blank());
  for(const [name] of st.pages){st.view.page=name;render();}
  assert.equal(st.pages.length,15);
  st.setData(st.blank());

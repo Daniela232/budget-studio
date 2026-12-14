@@ -113,3 +113,6 @@ Authentication tokens and the last activity timestamp are kept in tab-scoped ses
 
 ### 1.14.1
 The initial page shows a neutral loading state while session restoration runs, then reveals either the dashboard or sign-in screen. No changes to session lifetime or cloud data.
+
+## Version 1.15 — quick net pay and calendar inputs
+Quick net pay is the default paycheck view. Enter projected and actual net amounts independently; blank overrides use the preserved detailed breakdown, and zero is a valid override. Payroll breakdown totals exclude net-only entries; all cash-flow calculations and allocations use effective net. JSON/cloud validation preserves overrides, templates support direct projected net, and Excel exports include direct and effective net. Date and month fields use native browser pickers, with whole-field click activation where supported. Browser picker appearance varies.
