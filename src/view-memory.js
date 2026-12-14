@@ -1,7 +1,9 @@
 import { validDate } from './utils.js';
 const VIEW_KEY='budget-studio-view-v1';
 function cleanView(raw,pages){const v={};if(!raw||typeof raw!=='object')return v;if(pages.some(p=>p[0]===raw.page))v.page=raw.page;if(['month','quarter','year','paycheck'].includes(raw.period))v.period=raw.period;if(Number.isInteger(raw.year)&&raw.year>=1900&&raw.year<=2200)v.year=raw.year;if(Number.isInteger(raw.month)&&raw.month>=0&&raw.month<=11)v.month=raw.month;if(Number.isInteger(raw.quarter)&&raw.quarter>=1&&raw.quarter<=4)v.quarter=raw.quarter;if(raw.paydate===''||validDate(raw.paydate))v.paydate=raw.paydate;for(const k of ['paymode','chartmode'])if(['planned','actual'].includes(raw[k]))v[k]=raw[k];if(['planned','actual','estimated'].includes(raw.allocationMode))v.allocationMode=raw.allocationMode;if(['quick','detailed'].includes(raw.payentry))v.payentry=raw.payentry;return v}
-function restoreView(view,pages){try{Object.assign(view,cleanView(JSON.parse(sessionStorage.getItem(VIEW_KEY)),pages))}catch{}}
-function rememberView(view,pages){try{sessionStorage.setItem(VIEW_KEY,JSON.stringify(cleanView(view,pages)))}catch{}}
-function clearView(){try{sessionStorage.removeItem(VIEW_KEY)}catch{}}
-export { cleanView, restoreView, rememberView, clearView };
+function encodeView(v){return '#'+Object.entries({bs:'1',...v}).map(([k,x])=>encodeURIComponent(k)+'='+encodeURIComponent(String(x))).join('&')}
+function decodeView(hash,pages){try{const raw=Object.fromEntries(hash.replace(/^#/,'').split('&').filter(Boolean).map(s=>{const i=s.indexOf('=');return [decodeURIComponent(s.slice(0,i)),decodeURIComponent(s.slice(i+1))]}));if(raw.bs!=='1')return {};for(const k of ['year','month','quarter'])if(Object.hasOwn(raw,k))raw[k]=Number(raw[k]);return cleanView(raw,pages)}catch{return {}}}
+function restoreView(view,pages){try{Object.assign(view,cleanView(JSON.parse(sessionStorage.getItem(VIEW_KEY)),pages))}catch{}try{Object.assign(view,decodeView(location.hash,pages))}catch{}}
+function rememberView(view,pages){const v=cleanView(view,pages);try{sessionStorage.setItem(VIEW_KEY,JSON.stringify(v))}catch{}try{const hash=encodeView(v);if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash)}catch{}}
+function clearView(){try{sessionStorage.removeItem(VIEW_KEY)}catch{}try{if(location.hash.startsWith('#bs=1&'))history.replaceState(null,'',location.pathname+location.search)}catch{}}
+export { cleanView, encodeView, decodeView, restoreView, rememberView, clearView };
