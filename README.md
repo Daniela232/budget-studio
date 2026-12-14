@@ -140,3 +140,6 @@ Paychecks displays bank-specific deposit recommendations based on assigned fixed
 
 ## Version 1.23 — named payroll deductions
 Detailed paycheck mode includes unlimited individually named before-tax and after-tax deduction rows for projected and actual pay. Each deduction reduces calculated take-home exactly once; existing legacy deductions are retained separately and should not be duplicated. Direct net overrides retain priority. Tax amounts remain manually entered from paystubs. JSON/cloud validation, copied projections, template generation and Excel export preserve named deductions. Template editor retains previously stored named deductions but does not create new template deduction rows.
+
+## Version 1.24 — savings destination accounts
+Each savings fund can be assigned to an existing checking or savings account. Savings activity and fund cards display that destination, and the account summary groups multiple funds and their tracked balances and period net activity. Dated contributions are included once in recommended paycheck deposits using the greater of projected or actual amounts. Withdrawals are not assumed as funding; no bank transfers occur. Reassigning a fund changes the current mapping for all its activity. Account deletion/type changes protect linked funds. JSON/cloud validation and Excel exports preserve destinations.
