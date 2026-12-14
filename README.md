@@ -128,3 +128,6 @@ Move to variable / Move to fixed transfers an individual row, retaining its ID, 
 
 ## Version 1.19 — card-funded expenses and repayment accounts
 Fixed and variable expenses and recurring templates allow checking, savings, net-worth credit card accounts and cards entered in Credit cards as payment sources. Tracker card IDs use a card: prefix. If the same physical card exists in both lists, use one consistently (prefer the Credit cards tracker); no automatic linking by name. The Credit cards Repay from field accepts only checking/savings. Funding reserve excludes card-funded fixed expenses and includes planned card repayments once; expense totals still count purchases once. Card balances and payment plans remain manual, and variable cash expenses are excluded from the reserve. Existing records and cloud schema remain compatible.
+
+## Version 1.20 — remember dashboard view
+Refreshing the same tab restores the selected page, period, year, month, quarter, paycheck date and paycheck/chart display mode using sessionStorage. Only view preferences are stored, not financial data. Manual sign-out and inactivity expiry clear them. If sessionStorage is unavailable, the dashboard falls back to its defaults.
