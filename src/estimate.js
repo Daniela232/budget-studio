@@ -1,3 +1,4 @@
+import { clonePayroll, emptyPayroll } from './payroll-deductions.js';
 // Explicit zero is a recorded value; blank is unknown.
 const entered=v=>v!==''&&v!=null&&Number.isFinite(Number(v));
 function hasPay(r,m){return entered(r[m]?.netOverride)||entered(r[m]?.gross)}
@@ -12,5 +13,5 @@ function estimate(paychecks,fixed,variable,savings,investments,net){
  const missingExpenseActual=[...fixed,...variable].filter(r=>entered(r.planned)&&!entered(r.actual)).length;
  return {income,fixed:fixedReserve,variable:variableReserve,savings:savingReserve,investment:investmentReserve,remaining:income-fixedReserve-variableReserve-savingReserve-investmentReserve,missingIncome,actualFallback,projectedFallback,missingProjected,missingActual,missingExpenseActual};
 }
-function copyActualToPlan(r){if(!hasPay(r,'actual')||hasPay(r,'planned')||Object.values(r.planned||{}).some(entered))return false;r.planned={...r.actual};return true}
+function copyActualToPlan(r){if(!hasPay(r,'actual')||hasPay(r,'planned')||!emptyPayroll(r.planned))return false;r.planned=clonePayroll(r.actual);return true}
 export { entered, hasPay, estimate, copyActualToPlan };
