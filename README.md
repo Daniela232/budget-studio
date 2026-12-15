@@ -164,3 +164,6 @@ Planning tools adds subscription renewals and price history (using fixed recurri
 
 ## Version 1.31 — one month ahead + buffer
 Overview and Planning tools include a saved month-ahead planner. Select fixed only or fixed plus variable, target month, buffer, manually earmarked reserve, paycheck count (automatic or override), and optional build horizon. Forecast uses existing target-month entries and missing recurring template occurrences without mutating budget rows. Initial goal is covered expenses plus buffer; maintenance replenishes only expenses, retaining the buffer. Paycheck count uses the preceding funding month and cent-exact splits. Card purchases count once; debt repayments are not additionally included. No actual transfers or expense records are created. Update the reserve manually after spending or deposits.
+
+## Version 1.32 — dashboard redesign
+Grouped navigation, mobile menu, prominent estimated remaining and summary cards, next-14-day dated expense review, month-ahead progress, category bars, donut allocation, and net worth line chart. Detailed budget assumptions and reports are collapsible, not removed. Existing data schemas and calculation functions are unchanged. Chart values use recorded data and indicate missing snapshots. The new visuals are native HTML/CSS/SVG with no external libraries. Mobile tables remain horizontally scrollable.
