@@ -20,3 +20,5 @@ input[type=date],input[type=month]{width:160px;min-height:36px;cursor:pointer;co
 select[data-field=category],select[data-p-field=category]{min-width:155px;max-width:240px}
 
 #recurring-dialog{width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink)}#recurring-dialog::backdrop{background:#172820a8}.recurring-card{display:grid;gap:12px;padding:24px}.recurring-card input,.recurring-card select{width:100%;text-align:left}.bill-row-actions{display:flex;gap:6px;align-items:center;white-space:nowrap}.recurring-active{background:var(--soft);color:var(--green)}
+
+#variable-create-dialog{width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink)}#variable-create-dialog::backdrop{background:#172820a8}#variable-create-dialog [hidden]{display:none!important}

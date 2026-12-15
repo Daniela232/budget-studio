@@ -152,3 +152,6 @@ New manually added variable expenses default to Monthly budget, which uses a mon
 
 ## Version 1.27 — recurring monthly variable budgets
 Monthly variable budgets with a name and positive projected amount automatically enroll, including existing monthly budgets. Dated payments and recognized BNPL names/categories are excluded. Templates create one monthly occurrence per selected year plus next January; actual spending is not copied. Deleting a recurring budget stops future generation and preserves earlier months and actual entries. Switching to scheduled payment stops its monthly series after confirmation, keeping the selected row. Future/all edit scope updates the template and unused future copies. Copy previous month skips dated installments and already recurring budgets.
+
+## Version 1.28 — choose timing before adding a variable expense
+Add expense opens a required timing choice: no due date (recurring monthly budget) or yes (one-time scheduled payment). The former defaults to the current reporting month; the latter requires a date. Cancel adds nothing. After creation the selected reporting period follows the chosen date and the name field receives focus. Existing rows are unchanged; BNPL recurrence safeguards remain in force.
