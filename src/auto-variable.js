@@ -1,6 +1,6 @@
 import { uid, num, validDate, date, iso } from './utils.js';
 const key=r=>JSON.stringify([String(r.name||'').trim().toLowerCase(),String(r.category||'').trim().toLowerCase()]);
-const eligible=r=>r.timing==='monthly'&&!/\b(?:bnpl|klarna|afterpay|affirm|zip|sezzle|pay in 4|buy now pay later)\b/i.test((r.name||'')+' '+(r.category||''));
+const eligible=r=>r.timing==='monthly'&&!r.bnplId&&!/\b(?:bnpl|klarna|afterpay|affirm|zip|sezzle|pay in 4|buy now pay later)\b/i.test((r.name||'')+' '+(r.category||''));
 const list=d=>d.settings.variableTemplates||[];
 function normalizeVariableTemplates(raw){const ids=new Set();return Array.isArray(raw)?raw.filter(t=>t&&typeof t.id==='string'&&t.id&&!ids.has(t.id)&&ids.add(t.id)&&typeof t.name==='string'&&t.name.trim()&&/^\d{4}-(0[1-9]|1[0-2])$/.test(t.start)&&Number.isFinite(Number(t.planned))&&Number(t.planned)>=0).map(t=>({id:t.id,name:t.name,category:String(t.category||''),necessity:['Need','Want'].includes(t.necessity)?t.necessity:'Unclassified',paymentAccount:String(t.paymentAccount||''),planned:num(t.planned),start:t.start})):[]}
 function variableTemplate(d,r){return list(d).find(t=>t.id===r.variableRecurringId)||null}

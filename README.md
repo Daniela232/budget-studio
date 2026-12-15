@@ -155,3 +155,6 @@ Monthly variable budgets with a name and positive projected amount automatically
 
 ## Version 1.28 — choose timing before adding a variable expense
 Add expense opens a required timing choice: no due date (recurring monthly budget) or yes (one-time scheduled payment). The former defaults to the current reporting month; the latter requires a date. Cancel adds nothing. After creation the selected reporting period follows the chosen date and the name field receives focus. Existing rows are unchanged; BNPL recurrence safeguards remain in force.
+
+## Version 1.29 — BNPL Pay in 4
+Add BNPL from Variable spending or the Add expense timing chooser. Enter provider, order, payment source, order total, first-payment status/date, optional actual first installment amount and interval (default 14 days). Preview four installments and adjust dates/amounts before saving; cent-exact totals must match the order total. A completed first payment is recorded as actual on its entered date; remaining payments are planned only. The four dated rows share an order ID, never recur, and feed existing paycheck funding and reporting. The order total is not added as an extra expense. Later row edits/deletions are individual; verify any provider changes manually. Cloud/JSON preserve BNPL identifiers and Excel includes installment labels.
